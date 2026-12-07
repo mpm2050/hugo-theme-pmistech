@@ -8,9 +8,7 @@
 {{- with resources.GetRemote $url -}}
 
     <div class="github-code">
-
         <div class="github-code-header">
-
             <span>{{ $file }}</span>
 
             <a href="https://github.com/{{ $repo }}/blob/{{ $branch }}/{{ $file }}"
@@ -18,7 +16,6 @@
                rel="noopener">
                 View on GitHub
             </a>
-
         </div>
 
         {{ highlight .Content $lang "" }}
@@ -26,6 +23,9 @@
     </div>
 
 {{- else -}}
+
+
+    {{- printf "GitHub URL: %s" $url -}}
 
     <p>Unable to load source code from GitHub.</p>
 
