@@ -1,0 +1,32 @@
+{{- $repo := .Get "repo" -}}
+{{- $branch := .Get "branch" | default "main" -}}
+{{- $file := .Get "file" -}}
+{{- $lang := .Get "lang" | default "text" -}}
+
+{{- $url := printf "https://raw.githubusercontent.com/%s/%s/%s" $repo $branch $file -}}
+
+{{- with resources.GetRemote $url -}}
+
+    <div class="github-code">
+
+        <div class="github-code-header">
+
+            <span>{{ $file }}</span>
+
+            <a href="https://github.com/{{ $repo }}/blob/{{ $branch }}/{{ $file }}"
+               target="_blank"
+               rel="noopener">
+                View on GitHub
+            </a>
+
+        </div>
+
+        {{ highlight .Content $lang "" }}
+
+    </div>
+
+{{- else -}}
+
+    <p>Unable to load source code from GitHub.</p>
+
+{{- end -}}
