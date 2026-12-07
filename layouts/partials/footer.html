@@ -1,0 +1,36 @@
+<div class="footer">
+	<hr class="thin" />
+	<div class="pure-menu pure-menu-horizontal pure-menu-open">
+		<ul class="footer-menu">
+		{{ range .Site.Menus.footer }}
+			<li><a href="{{.URL}}">{{ .Name }}</a></li>
+		{{ end }}
+		</ul>
+	</div>
+ 
+	<p>{{ with .Site.Params.Copyright }}{{ . | safeHTML }}{{ else }}&copy; {{now.Format "2006"}}. All rights reserved.{{end}} Powered by V2 <a href="https://gohugo.io/" target="_blank">Hugo Framework</a></p>
+</div>
+
+<!-- <div class="bottom-nav"> -->
+
+<!-- {{ range .Site.Menus.footer }} -->
+	<!-- <a href="{{ .URL }}"> -->
+	<!-- {{ .Pre }}<span>{{ .Name }}</span> -->
+	<!-- </a> -->
+<!-- {{ end }} -->
+
+    <!-- <a href="#home">         -->
+		<!-- <i class="fa fa-home" alt="Home"></i> -->
+        <!-- <span>Home</span> -->
+    <!-- </a> -->
+    <!-- <a href="#search"> -->
+        <!-- <i class="fa fa-search" alt="Search"></i> -->
+        <!-- <span>Search</span> -->
+    <!-- </a> -->
+    <!-- <a href="#profile"> -->
+        <!-- <i class="fa fa-profile" alt="Profile"></i> -->
+        <!-- <span>Profile</span> -->
+    <!-- </a> -->
+<!-- </div> -->
+
+

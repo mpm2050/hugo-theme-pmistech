@@ -1,0 +1,25 @@
+<link rel="manifest" href="{{ .Site.BaseURL }}site.webmanifest">
+<meta name="theme-color" content="#FEFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#010507" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="பிச்சைமுத்து" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js')
+        .then(function (registration) {
+          console.log('Service worker registered with scope:', registration.scope);
+        })
+        .catch(function (error) {
+          console.error('Service worker registration failed:', error);
+        });
+    });
+  }
+</script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.BaseURL }}apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ .Site.BaseURL }}favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ .Site.BaseURL }}favicon-16x16.png">
+
+<link rel="stylesheet" href="{{ .Site.BaseURL }}css/style.css">

@@ -1,0 +1,30 @@
+
+{{ $pages := sort .CurrentSection.RegularPages "RelPermalink" }}
+{{ $current := .RelPermalink }}
+
+{{ range $index, $page := $pages }}
+    {{ if eq $page.RelPermalink $current }}
+
+        <div class="pure-g">
+
+            {{/* Previous Chapter */}}
+            {{ if gt $index 0 }}
+                {{ $previous := index $pages (sub $index 1) }}
+                <a class="pure-u-1  pure-u-md-1-2 pure-u-lg-1-2" href="{{ $previous.RelPermalink }}">
+                    &larr; Previous: {{ $previous.Params.subtitle | default $previous.Title }}
+                </a>
+            {{ end }}
+
+            {{/* Next Chapter */}}
+            {{ $nextIndex := add $index 1 }}
+            {{ if lt $nextIndex (len $pages) }}
+                {{ $next := index $pages $nextIndex }}
+                <a class="pure-u-1  pure-u-md-1-2 pure-u-lg-1-2" href="{{ $next.RelPermalink }}" style="text-align: right;">
+                    Next: {{ $next.Params.subtitle | default $next.Title }} &rarr;
+                </a>
+            {{ end }}
+
+            </div>
+
+    {{ end }}
+{{ end }}

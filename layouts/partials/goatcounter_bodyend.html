@@ -1,0 +1,64 @@
+<script>
+
+
+
+    var t = setInterval(function () {
+        if (window.goatcounter && window.goatcounter.visit_count) {
+            clearInterval(t)
+            // window.goatcounter.visit_count({append: '#gc-views-html', no_branding: true})
+
+            let r_gcount = new XMLHttpRequest();
+            r_gcount.addEventListener('load', function () {
+
+                const gcViews = document.querySelector('#gc-views')
+                if (gcViews) {
+                    gcViews.innerText = JSON.parse(this.responseText).count
+                }
+            })
+
+            // Should be exact (encoded) path as it appears in the UI. This uses
+            // GoatCounter's count.js
+            let path = window.goatcounter.get_data()['p']
+
+            // Or alternatively, do it manually. Will return HTTP status 404 if the
+            // path is not found).
+            //let path = location.pathname
+            var cnt_url = 'https://pitchaimuthume.goatcounter.com/counter/' + encodeURIComponent(path) + '.json'
+            console.log(cnt_url)
+
+            r_gcount.open('GET', cnt_url)
+            r_gcount.send()
+
+        }
+
+        updateVisitCount();
+
+    }, 100)
+
+    function updateVisitCount() {
+        var visitCountElement = document.getElementById('visitCount');
+        if (visitCountElement && window.goatcounter && window.goatcounter.visit_count) {
+
+            const myHeaders = new Headers();
+            myHeaders.append("Content-Type", "application/json");
+            myHeaders.append("Authorization", "Bearer e0969rr1awcg19wd32w7ij4ui3ydakvdsvii118g59xeekj8gy"); // replace with your key
+
+            const requestOptions = {
+                method: "GET",
+                headers: myHeaders,
+                redirect: "follow"
+            };
+
+            fetch("https://pitchaimuthume.goatcounter.com/api/v0/stats/total", requestOptions)
+                .then((response) => response.json())   // parse JSON directly
+                .then((result) => {
+                    console.log("Total visits:", result.total);
+                    // result.count contains the grand total
+                     visitCountElement.innerText = result.total;
+                })
+                .catch((error) => console.error("Error:", error));
+        }
+
+    }
+
+</script>

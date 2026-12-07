@@ -1,0 +1,24 @@
+{{/* Determine title safely */}}
+{{ $title := "" }}
+{{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}
+  {{ $title = printf "%s | %s" .Title site.Title }}
+{{ else }}
+  {{ $title = .Title | default site.Title }}
+{{ end }}
+
+{{/* Load SVG template */}}
+{{ $svgTpl := resources.Get "og/og-template.svg" }}
+
+{{/* Execute template and get string content */}}
+{{ $svgContent := $svgTpl | resources.ExecuteAsTemplate "og/single.svg" (dict "Title" $title) | resources.Content }}
+
+{{/* Convert string content to a proper resource */}}
+{{ $svgResource := resources.FromString "og.svg" $svgContent }}
+
+{{/* Convert to PNG safely, fallback if necessary */}}
+{{ with $svgResource }}
+    {{ $png := . | images.Convert (dict "format" "png") }}
+    {{ $png.RelPermalink }}
+{{ else }}
+    {{ "og/default.png" | relURL }}
+{{ end }}

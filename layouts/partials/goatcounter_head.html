@@ -1,0 +1,38 @@
+<!-- GoatCounter -->
+<script>
+  (function () {
+
+    const path = window.location.pathname;
+
+    // Pages to exclude
+    const excludePatterns = [
+      /^\/categories\/?/,
+      /^\/tags\/?/,
+      /^\/top-posts\/?$/,
+      /^\/archives\/?$/
+    ];
+
+    // Check exclusion
+    const shouldExclude = excludePatterns.some(function (pattern) {
+      const result = pattern.test(path);
+      console.log("GoatCounter: Testing pattern", pattern, "against path", path, "Result:", result);
+      return result;
+    });
+
+    // Stop GoatCounter on excluded pages
+    if (shouldExclude) {
+      window.goatcounter = window.goatcounter || {};
+      window.goatcounter.filter = function () {
+        console.log("GoatCounter: Page excluded from tracking:", path);
+        return false; // 🚫 returning false skips tracking
+      };
+    } else {
+      console.log("GoatCounter: Page included for tracking:", path, "No filter applied.");
+    }
+
+
+  })();
+</script>
+
+<script data-goatcounter="https://pitchaimuthume.goatcounter.com/count" async src="//gc.zgo.at/count.js">
+</script>

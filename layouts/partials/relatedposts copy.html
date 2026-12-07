@@ -1,0 +1,72 @@
+{{ if not .Params.nopaging }}
+<div class="paging">
+
+  <span class="paging-label"><h3>Related Posts by Part:</h3></span><br />
+
+  {{ $url := .RelPermalink }}
+  {{ $slug := replaceRE "^.*/([^/]+)/$" "$1" $url }}
+
+  <!-- Extract base prefix (before -pX or -NNNN) -->
+  {{ $basePrefix := replaceRE "(-p[0-9]+)?-[0-9]+$" "" $slug }}
+
+  <!-- Detect current part -->
+  {{ $partMatch := findRE "p[0-9]+" $slug }}
+  {{ $currentPart := "" }}
+  {{ if gt (len $partMatch) 0 }}
+    {{ $currentPart = index $partMatch 0 }}
+  {{ else }}
+    {{ $currentPart = "p1" }}
+  {{ end }}
+
+  <!-- Loop through all parts -->
+  {{ range seq 1 5 }} <!-- adjust max part number -->
+    {{ $part := printf "p%d" . }}
+    <strong>{{ $basePrefix | title }} — Part {{ . }} Series:</strong><br />
+
+    {{ $pages := slice }}
+    {{ range site.RegularPages }}
+      {{ $purl := .RelPermalink }}
+      {{ $pslug := replaceRE "^.*/([^/]+)/$" "$1" $purl }}
+      {{ $pbase := replaceRE "(-p[0-9]+)?-[0-9]+$" "" $pslug }}
+
+      {{ if eq $pbase $basePrefix }}
+        {{ $pmatch := findRE "p[0-9]+" $pslug }}
+        {{ $pprefix := "" }}
+        {{ if gt (len $pmatch) 0 }}
+          {{ $pprefix = index $pmatch 0 }}
+        {{ else }}
+          {{ $pprefix = "p1" }}
+        {{ end }}
+
+        {{ if eq $pprefix $part }}
+          {{ $pages = $pages | append . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{ range sort $pages "RelPermalink" "asc" }}
+      👉 <a href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.subtitle }} | {{ . }}{{ end }}</a><br>
+    {{ end }}
+    <br />
+  {{ end }}
+
+  <span class="paging-label">Also Read:</span>
+ {{ if .Prev }}
+  <div class="paging-newer">
+    🌱 <a class="paging-link" href="{{ .Prev.RelPermalink }}">
+      {{ .Prev.Title }}{{ with .Prev.Params.subtitle }} | {{ . }}{{ end }}
+    </a>
+  </div>
+{{ end }}
+
+{{ if .Next }}
+  <div class="paging-older">
+    🌱 <a class="paging-link" href="{{ .Next.RelPermalink }}">
+      {{ .Next.Title }}{{ with .Next.Params.subtitle }} | {{ . }}{{ end }}
+    </a>
+  </div>
+{{ end }}
+
+
+</div>
+{{ end }}

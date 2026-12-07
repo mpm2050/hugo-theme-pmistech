@@ -1,0 +1,59 @@
+<!-- {{- with or .Title site.Title site.Params.title | truncate 60 | html  }}
+  <meta property="og:title" content="{{ . }}">
+{{- end }} -->
+
+{{- $title := or .Title site.Title site.Params.title | plainify | htmlUnescape | trim "\n\r\t " -}}
+{{- with $title }}
+  {{- if lt (len .) 20 }}
+    <meta property="og:title" content="{{ printf "%s — %s" . $.Site.Title }}">
+  {{- else }}
+    <meta property="og:title" content="{{ . | truncate 60 | html }}">
+  {{- end }}
+{{- end }}
+
+{{- with or site.Title site.Params.title | truncate 60 | html }}
+  <meta property="og:site_name" content="{{ . }}">
+{{- end }}
+  <!-- <meta property="og:description" content="{{ trim . "\n\r\t " }}"> -->
+<!-- 
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape | truncate 300 | html }}
+  <meta property="og:description" content="{{ trim . "\n\r\t " }}">
+{{- end }} -->
+
+{{- $desc := or .Description .Summary site.Params.description | plainify | htmlUnescape | truncate 300 | html -}}
+{{- with $desc }}
+  {{- if lt (len .) 50 }}
+    <meta property="og:description" content="{{ trim (printf "%s — %s %s" . $.Site.Title ($.Content | plainify | truncate 100)) "\n\r\t " }}">
+  {{- else }}
+    <meta property="og:description" content="{{ trim . "\n\r\t " }}">
+  {{- end }}
+{{- end }}
+
+
+<!-- <meta property="og:type" content="blog" /> -->
+{{- if .IsPage }}
+  <meta property="og:type" content="article">
+  {{- with .Section }}
+    <meta property="article:section" content="{{ . }}">
+  {{- end }}
+  {{- $ISO8601 := "2006-01-02T15:04:05-07:00" }}
+  {{- with .PublishDate }}
+    <meta property="article:published_time" {{ .Format $ISO8601 | printf "content=%q" | safeHTMLAttr }}>
+  {{- end }}
+  {{- with .Lastmod }}
+    <meta property="article:modified_time" {{ .Format $ISO8601 | printf "content=%q" | safeHTMLAttr }}>
+  {{- end }}
+  {{- range .GetTerms "tags" | first 6 }}
+    <meta property="article:tag" content="{{ .Page.Title | plainify }}">
+  {{- end }}
+{{- else }}
+  <meta property="og:type" content="website">
+{{- end }}
+<meta property="og:locale" content="ta" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:logo" content="{{ .Site.BaseURL }}img/favicon.png" />
+<!-- {{ if .Params.ogimage }} -->
+<!-- <meta property="og:image" content="{{ .Params.ogimage }}" /> -->
+<!-- {{ end }} -->
+<meta property="og:image" content="{{ with .Params.images }}{{ (index . 0) | absURL }}{{ else }}{{ .Site.Params.defaultImage | absURL }}{{ end }}" />
+

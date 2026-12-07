@@ -1,0 +1,27 @@
+
+<!--title>{{ .Title }} | {{ .Site.Title }}</title-->
+<!-- <title>{{ if ne .Title .Site.Title }}
+    {{ .Title }} | {{ .Site.Title }}
+  {{ else }}
+    {{ .Site.Title }} – வலைப்பூ
+  {{ end }}</title> -->
+
+<title>{{ .Title }}{{ with .Params.subtitle }} | {{ . }}{{ end }} | {{ .Site.Title }}</title>
+
+{{- $keywords := slice }}
+{{- with .Params.keywords }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+{{- with .Params.categories }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+{{- with .Params.tags }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+
+<meta name="description" content="{{ delimit $keywords "," }}" />
+<meta name="keywords" content="{{ delimit $keywords "," }}" />
+
+<meta name="author" content="{{ .Params.author }}" />
+<meta name="author2" content="{{ .Params.author }}" />
+{{ hugo.Generator }}

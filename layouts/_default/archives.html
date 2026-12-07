@@ -1,0 +1,24 @@
+{{ define "main" }}
+
+<h1>கோப்பகம்</h1>
+
+{{ range .Site.RegularPages.GroupByDate "2006" }}
+  <h2>{{ .Key }}</h2>
+
+  {{ range .Pages.GroupByDate "January" }}
+    <h3>{{ .Key }}</h3>
+
+    <ul>
+      {{ range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.subtitle }} | {{ . }}{{ end }}</a>
+          <small>{{ .Date.Format "02 Jan" }}</small>
+        </li>
+      {{ end }}
+    </ul>
+
+  {{ end }}
+
+{{ end }}
+
+{{ end }}

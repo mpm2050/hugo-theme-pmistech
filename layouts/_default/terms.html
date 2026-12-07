@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body>
+	<div id="layout" class="pure-g">
+    {{ partial "sidebar.html" . }}
+
+    <div class="content pure-u-1 pure-u-md-3-4">
+      <a name="top" href="#"></a>
+      {{ partial "listtop.html" . }}
+
+
+{{ $title := .Title | lower }}
+{{ with .Title }}<h1>{{ . }}</h1>{{ end }}
+<ul id="terms">
+  {{ range $key, $value := .Data.Terms.ByCount }}
+    {{ if ($value.Name) }}
+      <li class="term">
+        <a
+          href="{{ $title | relURL }}/{{ $value.Name | urlize }}"
+        >
+          <span>{{ $value.Name }}</span>
+          <span> ({{ $value.Count }})</span>
+        </a>
+      </li>
+    {{ end }}
+  {{ end }}
+</ul>
+
+    <!-- {{ template "_internal/pagination.html" . }} -->
+      {{ partial "footer.html" . }}
+    </div>
+  </div>
+  {{ partial "bodyend.html" . }}
+</body>
+</html>
+
+
+<!-- {{ define "main" }} -->
+  <!-- <div class="container"> -->
+    <!-- <h1>{{ .Title }}</h1> -->
+    <!-- <ul> -->
+      <!-- {{ range .Paginator.Pages }} -->
+        <!-- <li> -->
+          <!-- <a href="{{ .Permalink }}">{{ .Title }}</a> -->
+        <!-- </li> -->
+      <!-- {{ end }} -->
+    <!-- </ul> -->
+
+    <!-- <div class="pagination"> -->
+      <!-- {{ if .Paginator.HasPrev }} -->
+        <!-- <a href="{{ .Paginator.Prev.URL }}" class="prev">Previous</a> -->
+      <!-- {{ end }} -->
+      <!-- {{ if .Paginator.HasNext }} -->
+        <!-- <a href="{{ .Paginator.Next.URL }}" class="next">Next</a> -->
+      <!-- {{ end }} -->
+    <!-- </div> -->
+  <!-- </div> -->
+<!-- {{ end }} -->

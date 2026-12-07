@@ -1,0 +1,22 @@
+{{- $keywords := slice }}
+{{- with .Params.keywords }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+{{- with .Params.categories }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+{{- with .Params.tags }}
+  {{- $keywords = $keywords | append . }}
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="{{ .Title }} | {{ .Site.Title }}" />
+<meta property="twitter:description" content="{{ delimit $keywords " " }}" />
+
+{{ with .Params.images }}
+  {{ range . }}
+    <meta name="twitter:image" content="{{ . | absURL }}" />
+  {{ end }}
+{{ else }}
+  <meta name="twitter:image" content="{{ .Site.Params.defaultImage | absURL }}" />
+{{ end }}

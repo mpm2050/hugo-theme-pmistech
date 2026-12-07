@@ -1,0 +1,52 @@
+<div class="sidebar pure-u-1 pure-u-md-1-4">
+  <div class="header">
+    {{ partial "sidebarheader.html" . }}   
+
+    {{ if .Site.Params.sidebarphoto}}
+    <img src="{{ .Site.BaseURL }}{{.Site.Params.sidebarphoto}}" class="sidebarphoto"  alt="sidebarphoto" />
+    {{ end }}
+
+    {{ if .Site.Params.sidebartitle }}<h1 class="brand-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Params.sidebartitle
+        }}</a></h1>{{ end }}
+    {{ if .Site.Params.sidebartagline }}<h2 class="brand-tagline">{{ .Site.Params.sidebartagline }}</h2>{{ end }}
+
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item"><span class="nav-item-separator">//</span><a href="{{ .Site.BaseURL }}">🏠 <span style="display:none;">Home</span></a></li>
+        {{ range .Site.Menus.main }}
+        <li class="nav-item"><span class="nav-item-separator">//</span><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+
+    {{ if .Site.Menus.social }}
+    <div class="social-buttons">
+      {{ range .Site.Menus.social }}
+      {{ if .URL }}
+      <a href="{{ .URL }}" target="_blank">{{ .Pre }}</a>
+      {{ end }}
+      {{ end }}
+
+    </div>
+    {{ end }}
+
+    <!--tag-->
+
+    <!--div class="search-box">
+  <script async src="https://cse.google.com/cse.js?cx=62f3e00025b034288"></script>
+  <div class="gcse-search"></div>
+</div-->
+
+
+    <!-- ads    -->
+
+    <div class="nav-item">Total Visits:
+      <span id="visitCount"> </span>
+      <span>
+        <img src="https://api.netlify.com/api/v1/badges/48c8b114-7638-42a4-b819-8b36f2a8be57/deploy-status">
+      </span>
+    </div>
+
+
+  </div>
+</div>
