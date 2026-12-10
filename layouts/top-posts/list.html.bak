@@ -1,0 +1,61 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+<div id="top-posts">மீட்டெடுக்கிறேன் ...</div>
+
+<script>
+(async function () {
+
+  const container = document.getElementById("top-posts");
+
+  // const titleMap = {
+  //   {{ range site.RegularPages }}
+  //     "{{ .RelPermalink }}": {{ .Title | jsonify }},
+  //   {{ end }}
+  // };
+
+  try {
+    const response = await fetch(
+      "https://"+window.goatcounter_credential.domain+".goatcounter.com/api/v0/stats/hits?limit=100",
+      {
+        headers: {
+          "Authorization": `Bearer ${goatcounter_credential.authKey}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    let html = "<ol>";
+
+    data.hits.forEach(function(item){
+
+      const path = item.path;
+      const count = item.count;
+
+      const title = item.title.replace("| பிச்சைமுத்து","")
+
+      html += `
+        <li>
+          <a href="${path}">
+            ${title}
+          </a>
+          (${count} views)
+        </li>
+      `;
+    });
+
+    html += "</ol>";
+
+    container.innerHTML = html;
+
+  } catch(error) {
+    container.innerHTML = "Unable to load.";
+    console.error(error);
+  }
+
+})();
+</script>
+
+{{ end }}

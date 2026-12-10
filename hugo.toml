@@ -22,3 +22,4 @@ title = 'My New Hugo Project'
   [module.hugoVersion]
     extended = false
     min = '0.146.0'
+

@@ -1,21 +1,78 @@
-# theme.toml template for a Hugo theme
-# See https://github.com/gohugoio/hugoThemes#themetoml for an example
+baseURL: "https://pitchaimuthume.netlify.app/"
+languageCode: "ta_IN"
+theme:
+  #- Elfaseo
+  - hugo-theme-pmistech
 
-name = "Elfaseo"
-license = "MIT"
-licenselink = "https://github.com/emozonic/Elsaseo/blob/master/LICENSE"
-description = ""
-homepage = "http://example.com/"
-tags = ["light","seo","elfaseo"]
-features = ["SEO optimized"]
-min_version = "0.41"
+title: "PM TECH V2"
+subtitle: "கற்க கசடற"
+description: "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
 
-[author]
-  name = "Dian Sadulloh"
-  homepage = "https://diansadulloh.com"
+pagination:
+  pagerSize: 500
 
-# If porting an existing theme
-[original]
-  name = "Tom Maiaroto"
-  homepage = "http://www.shift8creative.com"
-  repo = "https://github.com/tmaiaroto/hugo-redlounge"
+nocomment: false
+minify:
+  minifyOutput: true
+
+menus:
+  main:
+    - name: "🌿 Categories"
+      url: "/categories/"
+      weight: 10
+
+    - name: "🍇 Tags"
+      url: "/tags/"
+      weight: 20
+
+    - name: "👥 About"
+      url: "/about/"
+      weight: 30
+
+    - name: "📂 Archives"
+      url: "/archives/"
+      weight: 40
+
+    - name: "📂 Books"
+      url: "/title/"
+      weight: 50
+
+    - name: "📂 Companies"
+      url: "/companies/"
+      weight: 60
+
+    - name: "📂 Tops"
+      url: "/top-posts/"
+      weight: 70
+params:
+  sidebartitle: "PMTECH"
+  sidebartagline: "Learning is a lifelong journey"
+  sidebarphoto: "images/icons/icon-128x128.png"
+
+  description: "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
+
+  socialsharing: true
+
+  gaid: "G-FK53Q70E2W"
+
+  defaultImage: "https://pitchaimuthume.netlify.app/og/pmme-og-v2-1200x630.jpg"
+
+  shareButtons:
+    networks:
+      - whatsapp
+      - linkedin
+      - twitter
+      - email
+      - reddit
+      - facebook
+    size: small
+    icon: solid
+    buttonMargin: "0.2em"
+  goatcounter_credential:
+    domain: "pmmeblog"
+    auth_key: "e0969rr1awcg19wd32w7ij4ui3ydakvdsvii118g59xeekj8gy"
+taxonomies:
+  tag: tags
+  category: categories
+  technology: title
+  company: companies
