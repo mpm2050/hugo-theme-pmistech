@@ -1,0 +1,60 @@
+{{ define "main" }}
+    <!-- <div class="content pure-u-1 pure-u-md-3-4"> -->
+      <a name="top" href="#"></a>
+      {{ partial "listtop.html" . }}
+
+       <h2 id="introduction-to-pure-grids" class="content-subhead">{{ .Title }}</h2>
+  
+
+
+
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $urlTitle := .Title }}
+{{ $chapters := slice }}
+
+{{ range $posts }}
+    {{ if eq .Params.title $urlTitle }}
+        {{ range (.Params.chapters | default slice) }}
+            {{ if not (in $chapters .) }}
+                {{ $chapters = $chapters | append . }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<div class="posts">
+
+    {{ range sort $chapters }}
+
+        
+        
+ <div>
+        <h2>
+            👉 <a href="{{ "chapters" | relURL }}/{{ . | urlize }}/">
+                {{ . }}
+            </a>
+        </h2>
+    </div>
+
+        {{ $chapter := . }}
+
+        {{ range sort $posts "RelPermalink" "asc" }}
+            {{ if and (eq .Params.title $urlTitle) (in (.Params.chapters | default slice) $chapter) }}
+
+                <div>
+                    👉 <a href="{{ .RelPermalink }}">
+                        {{ .Params.subtitle | default .Title }}
+                    </a>
+                </div>
+
+            {{ end }}
+        {{ end }}
+
+    {{ end }}
+
+</div>
+
+    
+	{{ template "_internal/pagination.html" . }}
+{{ end }}
+

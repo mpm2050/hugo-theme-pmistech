@@ -4,26 +4,40 @@
   <span class="paging-label">Related Posts by Part:</span>
 
 
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $currentChapters := .Params.chapters | default slice }}
 
-  {{ $posts := where site.RegularPages "Section" "posts" }}
+<div class="posts">
 
-    {{ $urlTitle := .Title }}
+    {{ range $currentChapters }}
 
-  <div class="posts">
-	  
-        {{ range ($posts.ByTitle).GroupBy "Title" }}
-       
-{{ if eq $urlTitle .Key }}
- <h2>{{ .Key }}  </h2>
-         {{ range sort .Pages "RelPermalink" "asc"   }}
-        <div>
-                   👉  <a href="{{ .RelPermalink }}">{{ with .Params.subtitle }} {{ . }}{{ end }}</a>
+        {{ $chapter := . }}
+        {{ $relatedPosts := slice }}
+
+        {{ range $posts }}
+            {{ if in (.Params.chapters | default slice) $chapter }}
+                {{ $relatedPosts = $relatedPosts | append . }}
+            {{ end }}
+        {{ end }}
+
+        {{ if gt (len $relatedPosts) 0 }}
+
+            <h2>{{ $chapter }}</h2>
+
+            {{ range sort $relatedPosts "RelPermalink" "asc" }}
+                <div>
+                    👉 <a href="{{ .RelPermalink }}">
+                        {{ .Params.subtitle | default .Title }}
+                    </a>
+                </div>
+            {{ end }}
+
+        {{ end }}
+
+    {{ end }}
+
 </div>
-            
-        
-{{ end }}        {{ end }}
-          {{ end }}
-      </div>
+  
 
   {{ $url := .RelPermalink }}
   {{ $slug := replaceRE "^.*/([^/]+)/$" "$1" $url }}

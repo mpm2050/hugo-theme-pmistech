@@ -1,0 +1,22 @@
+{{ define "main" }}
+    <!-- <div class="content pure-u-1 pure-u-md-3-4"> -->
+      <a name="top" href="#"></a>
+      {{ partial "listtop.html" . }}
+
+       <h2 id="introduction-to-pure-grids" class="content-subhead">{{ .Title }}</h2>
+       
+      <div class="posts">
+	  {{ $Site := .Site }}
+        {{ range sort .Paginator.Pages "RelPermalink" }}
+
+       
+        <p><div class="tag-cloud">
+                    <a href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.subtitle }} | {{ . }}{{ end }}</a>
+
+            </div>
+        </p>
+          {{ end }}
+      </div>
+	{{ template "_internal/pagination.html" . }}
+    
+{{ end }}

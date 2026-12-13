@@ -34,8 +34,7 @@
 
 
 
-{{ range (sort site.RegularPages "Title").GroupBy "Title" }}
-    <!-- <h3>{{ .Key }}</h3> -->
+{{ range (sort site.RegularPages "Title").GroupBy "Title" }}    
             {{ $style := index (shuffle $styles) 0 }}
                     <a href="{{ "title" | relURL }}/{{ .Key | urlize }}" class="pure-u-1-2 pure-u-md-1-4  paging-link">{{ .Key }}</a>
             
