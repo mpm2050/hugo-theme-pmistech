@@ -28,33 +28,18 @@
 
         
         
- <div>
-        <h2>
+  <p>
             👉 <a href="{{ "chapters" | relURL }}/{{ . | urlize }}/">
                 {{ . }}
-            </a>
-        </h2>
-    </div>
+                    </a>
+            </p>
 
         {{ $chapter := . }}
 
-        {{ range sort $posts "RelPermalink" "asc" }}
-            {{ if and (eq .Params.title $urlTitle) (in (.Params.chapters | default slice) $chapter) }}
-
-                <div>
-                    👉 <a href="{{ .RelPermalink }}">
-                        {{ .Params.subtitle | default .Title }}
-                    </a>
-                </div>
-
-            {{ end }}
-        {{ end }}
+      
 
     {{ end }}
 
 </div>
-
-    
-	{{ template "_internal/pagination.html" . }}
 {{ end }}
 

@@ -1,0 +1,26 @@
+Hi All
+{{ range .Pages }}
+    <div>
+        {{ index .Params.titles 0 }} >> {{ $.Title }}
+    </div>
+{{ end }}
+
+{{ $chapter := .Title }}
+
+<h1>{{ .Title }}</h1>
+
+{{ range .Pages.GroupBy "Title" }}
+
+    <h2>{{ .Key }}</h2>
+
+    {{ range sort .Pages "RelPermalink" "asc" }}
+
+        <div>
+            👉 <a href="{{ .RelPermalink }}">
+                {{ .Params.subtitle | default .Title }}
+            </a>
+        </div>
+
+    {{ end }}
+
+{{ end }}
