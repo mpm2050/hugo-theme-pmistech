@@ -6,40 +6,8 @@
        <h2 id="introduction-to-pure-grids" class="content-subhead">{{ .Title }}</h2>
   
 
+ {{ partial "ChaptersByTitle.html" . }}
 
-
-  {{ $posts := where site.RegularPages "Section" "posts" }}
-{{ $urlTitle := .Title }}
-{{ $chapters := slice }}
-
-{{ range $posts }}
-    {{ if eq .Params.title $urlTitle }}
-        {{ range (.Params.chapters | default slice) }}
-            {{ if not (in $chapters .) }}
-                {{ $chapters = $chapters | append . }}
-            {{ end }}
-        {{ end }}
-    {{ end }}
-{{ end }}
-
-<div class="posts">
-
-    {{ range sort $chapters }}
-
-        
-        
-  <p>
-            👉 <a href="{{ "chapters" | relURL }}/{{ . | urlize }}/">
-                {{ . }}
-                    </a>
-            </p>
-
-        {{ $chapter := . }}
-
-      
-
-    {{ end }}
-
-</div>
+ 
 {{ end }}
 

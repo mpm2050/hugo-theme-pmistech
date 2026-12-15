@@ -6,7 +6,8 @@
     <img src="{{ .Site.BaseURL }}{{.Site.Params.sidebarphoto}}" class="sidebarphoto"  alt="sidebarphoto" />
     {{ end }}
 
-    {{ if .Site.Params.sidebartitle }}<h1 class="brand-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Params.sidebartitle
+    
+    {{ if .Site.Params.sidebartitle }}<h1 class="brand-title"><a href="{{ site.Home.RelPermalink }}">{{ .Site.Params.sidebartitle
         }}</a></h1>{{ end }}
     {{ if .Site.Params.sidebartagline }}<h2 class="brand-tagline">{{ .Site.Params.sidebartagline }}</h2>{{ end }}
 

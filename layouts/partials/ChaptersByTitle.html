@@ -1,0 +1,35 @@
+<h2>Chapters in "{{ .Title }}"</h2>
+ 
+ {{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $urlTitle := .Title }}
+{{ $chapters := slice }}
+
+{{ range $posts }}
+    {{ if eq .Params.title $urlTitle }}
+        {{ range (.Params.chapters | default slice) }}
+            {{ if not (in $chapters .) }}
+                {{ $chapters = $chapters | append . }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<div class="posts">
+
+    {{ range sort $chapters }}
+
+        
+        
+  <div>
+            👉 <a href="{{ "chapters" | relURL }}/{{ . | urlize }}/">
+                {{ . }}
+                    </a>
+                </div>
+
+        {{ $chapter := . }}
+
+      
+
+    {{ end }}
+
+</div>

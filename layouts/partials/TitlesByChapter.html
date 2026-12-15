@@ -1,0 +1,36 @@
+<span class="paging-label">Related Posts by Part:</span>
+
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $currentChapters := .Params.chapters | default slice }}
+
+<div class="posts">
+
+    {{ range $currentChapters }}
+
+        {{ $chapter := . }}
+        {{ $relatedPosts := slice }}
+
+        {{ range $posts }}
+            {{ if in (.Params.chapters | default slice) $chapter }}
+                {{ $relatedPosts = $relatedPosts | append . }}
+            {{ end }}
+        {{ end }}
+
+        {{ if gt (len $relatedPosts) 0 }}
+
+            <h2>Other Topics in this Chapter: {{ $chapter }}</h2>
+
+            {{ range sort $relatedPosts "RelPermalink" "asc" }}
+                <div>
+                    👉 <a href="{{ .RelPermalink }}">
+                        {{ .Params.subtitle | default .Title }}
+                    </a>
+                </div>
+            {{ end }}
+
+        {{ end }}
+
+    {{ end }}
+
+</div>
