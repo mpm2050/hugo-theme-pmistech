@@ -11,7 +11,7 @@
 {{ end }}
 
 
-{{ $supportedNetworks := (slice "facebook" "twitter" "tumblr" "email" "pinterest" "linkedin" "reddit" "xing" "whatsapp" "hackernews" "vk" "telegram")}}
+{{ $supportedNetworks := (slice "facebook" "twitter" "tumblr" "email" "pinterest" "linkedin" "reddit" "xing" "whatsapp" "hackernews" "vk" "telegram" "copy")}}
 
 {{ if (not (isset .Site.Params.ShareButtons "networks")) }}
   {{ errorf "'networks' list is not specified inside shareButtons in hugo config file, supported: %q " (delimit $supportedNetworks ", ") }}
@@ -324,6 +324,28 @@ background-color: #FF6600
 .resp-sharing-button--telegram:hover {
   background-color: #4B97D1;
 }
+
+.resp-sharing-button--copy {
+  background-color: #555;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.resp-sharing-button--copy:hover,
+.resp-sharing-button--copy:active,
+.resp-sharing-button--copy:focus {
+  background-color: #333;
+  border: 0;
+}
+
+.resp-sharing-button__copy {
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  margin: {{ $buttonMargin }};
+  padding: 0;
+}
 </style>
 
 {{ if in .Site.Params.ShareButtons.Networks "facebook" }}
@@ -489,6 +511,56 @@ background-color: #FF6600
     </div>{{$linkPrefix}}{{if ne .Site.Params.ShareButtons.Size "small"}}Telegram{{end}}
   Telegram</div>
 </a>
+{{ end }}
+
+{{ if in .Site.Params.ShareButtons.Networks "copy" }}
+<!-- Copy page link -->
+<button type="button" class="resp-sharing-button__copy" data-copy-link aria-label="Copy link" title="Copy link">
+  <div class="resp-sharing-button resp-sharing-button--copy resp-sharing-button--{{ .Site.Params.ShareButtons.Size }}">
+    <div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--{{ $icon }}">
+{{ if eq $icon "normal" }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l4.8-4.8a3 3 0 1 1 4.2 4.2l-3.1 3.1a1 1 0 1 1-1.4-1.4l3.1-3.1a1 1 0 1 0-1.4-1.4l-4.8 4.8a1 1 0 0 1-1.4-1z"/><path d="M13.4 10.6a1 1 0 0 1 0 1.4l-4.8 4.8a3 3 0 1 1-4.2-4.2l3.1-3.1a1 1 0 1 1 1.4 1.4L5.8 14a1 1 0 1 0 1.4 1.4l4.8-4.8a1 1 0 0 1 1.4 0z"/></svg>{{end}}
+{{ if eq $icon "solid" }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l4.8-4.8a3 3 0 1 1 4.2 4.2l-3.1 3.1a1 1 0 1 1-1.4-1.4l3.1-3.1a1 1 0 1 0-1.4-1.4l-4.8 4.8a1 1 0 0 1-1.4-1z"/><path d="M13.4 10.6a1 1 0 0 1 0 1.4l-4.8 4.8a3 3 0 1 1-4.2-4.2l3.1-3.1a1 1 0 1 1 1.4 1.4L5.8 14a1 1 0 1 0 1.4 1.4l4.8-4.8a1 1 0 0 1 1.4 0z"/></svg>{{end}}
+{{ if eq $icon "circle" }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5"/><path d="M10.5 13.5l-1 1a3 3 0 1 1-4.2-4.2l3.1-3.1a3 3 0 0 1 4.2 0l-1.4 1.4a1 1 0 0 0-1.4 0l-3.1 3.1a1 1 0 1 0 1.4 1.4l1-1zm3-3l1-1a3 3 0 1 1 4.2 4.2l-3.1 3.1a3 3 0 0 1-4.2 0l1.4-1.4a1 1 0 0 0 1.4 0l3.1-3.1a1 1 0 1 0-1.4-1.4l-1 1z"/></svg>{{end}}
+{{ if eq $icon "solidcircle" }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.38 0 0 5.38 0 12s5.38 12 12 12 12-5.38 12-12S18.62 0 12 0zm6.2 10.2l-3.1 3.1a3.6 3.6 0 0 1-5.1 0l1.4-1.4a1.6 1.6 0 0 0 2.3 0l3.1-3.1a1.6 1.6 0 0 0-2.3-2.3l-1.1 1.1-1.4-1.4 1.1-1.1a3.6 3.6 0 0 1 5.1 5.1zm-12.4 3.6a3.6 3.6 0 0 1 0-5.1l3.1-3.1a3.6 3.6 0 0 1 5.1 0l-1.4 1.4a1.6 1.6 0 0 0-2.3 0L7.2 10.1a1.6 1.6 0 0 0 2.3 2.3l1.1-1.1 1.4 1.4-1.1 1.1a3.6 3.6 0 0 1-5.1 0z"/></svg>{{end}}
+    </div>
+    <span data-copy-label>{{$linkPrefix}}{{if ne .Site.Params.ShareButtons.Size "small"}}Copy Link{{end}}</span>
+  </div>
+</button>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    var copied = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return copied;
+  }
+
+  document.querySelectorAll("[data-copy-link]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var url = window.location.href;
+      var done = function (success) {
+        var label = button.querySelector("[data-copy-label]");
+        if (!label) return;
+        var original = label.textContent;
+        label.textContent = success ? "Copied!" : "Copy failed";
+        window.setTimeout(function () { label.textContent = original; }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+      } else {
+        done(fallbackCopy(url));
+      }
+    });
+  });
+})();
+</script>
 {{ end }}
 
 

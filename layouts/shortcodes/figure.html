@@ -1,0 +1,18 @@
+{{- $page := .Page -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $title := .Get "title" -}}
+{{- $caption := .Get "caption" -}}
+
+<figure class="ma0 w-75">
+  <a href="{{ $src }}">
+    <img
+      src="{{ $src }}"
+      alt="{{ $alt }}"
+      class="pure-img"
+    >
+  </a>
+  <figcaption>
+    <p>{{ $caption }}</p>
+  </figcaption>
+</figure>
