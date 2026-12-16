@@ -1,78 +1,87 @@
-baseURL: "https://pitchaimuthume.netlify.app/"
-languageCode: "ta_IN"
-theme:
-  #- Elfaseo
-  - hugo-theme-pmistech
+baseURL = "https://pitchaimuthume.netlify.app/"
+locale = "ta-IN"
+theme = ["hugo-theme-pmistech"]
 
-title: "PM TECH V2"
-subtitle: "கற்க கசடற"
-description: "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
+title = "PM TECH V2"
+subtitle = "கற்க கசடற"
+description = "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
 
-pagination:
-  pagerSize: 500
+[pagination]
+  pagerSize = 500
 
-nocomment: false
-minify:
-  minifyOutput: true
+nocomment = false
 
-menus:
-  main:
-    - name: "🌿 Categories"
-      url: "/categories/"
-      weight: 10
+[minify]
+  minifyOutput = true
 
-    - name: "🍇 Tags"
-      url: "/tags/"
-      weight: 20
+# Menus
+[[menus.main]]
+  name = "🌿 Categories"
+  url = "/categories/"
+  weight = 10
 
-    - name: "👥 About"
-      url: "/about/"
-      weight: 30
+[[menus.main]]
+  name = "🍇 Tags"
+  url = "/tags/"
+  weight = 20
 
-    - name: "📂 Archives"
-      url: "/archives/"
-      weight: 40
+[[menus.main]]
+  name = "👥 About"
+  url = "/about/"
+  weight = 30
 
-    - name: "📂 Books"
-      url: "/title/"
-      weight: 50
+[[menus.main]]
+  name = "📂 Archives"
+  url = "/archives/"
+  weight = 40
 
-    - name: "📂 Companies"
-      url: "/companies/"
-      weight: 60
+[[menus.main]]
+  name = "📂 Books"
+  url = "/title/"
+  weight = 50
 
-    - name: "📂 Tops"
-      url: "/top-posts/"
-      weight: 70
-params:
-  sidebartitle: "PMTECH"
-  sidebartagline: "Learning is a lifelong journey"
-  sidebarphoto: "images/icons/icon-128x128.png"
+[[menus.main]]
+  name = "📂 Companies"
+  url = "/companies/"
+  weight = 60
 
-  description: "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
+[[menus.main]]
+  name = "📂 Tops"
+  url = "/top-posts/"
+  weight = 70
 
-  socialsharing: true
+# Parameters
+[params]
+  sidebartitle = "PMTECH"
+  sidebartagline = "Learning is a lifelong journey"
+  sidebarphoto = "images/icons/icon-128x128.png"
 
-  gaid: "G-FK53Q70E2W"
+  description = "எண்ணுவது உயர்வுள்ளல் அறிவியல் ஊக்கம் சிந்தனை கணினி புதினம் இயற்கை"
 
-  defaultImage: "https://pitchaimuthume.netlify.app/og/pmme-og-v2-1200x630.jpg"
+  socialsharing = true
+  gaid = "G-FK53Q70E2W"
+  defaultImage = "https://pitchaimuthume.netlify.app/og/pmme-og-v2-1200x630.jpg"
 
-  shareButtons:
-    networks:
-      - whatsapp
-      - linkedin
-      - twitter
-      - email
-      - reddit
-      - facebook
-    size: small
-    icon: solid
-    buttonMargin: "0.2em"
-  goatcounter_credential:
-    domain: "pmmeblog"
-    auth_key: "e0969rr1awcg19wd32w7ij4ui3ydakvdsvii118g59xeekj8gy"
-taxonomies:
-  tag: tags
-  category: categories
-  technology: title
-  company: companies
+  [params.shareButtons]
+    networks = [
+      "whatsapp",
+      "linkedin",
+      "twitter",
+      "email",
+      "reddit",
+      "facebook"
+    ]
+    size = "small"
+    icon = "solid"
+    buttonMargin = "0.2em"
+
+  [params.goatcounter_credential]
+    domain = "pmmeblog"
+    auth_key = "e0969rr1awcg19wd32w7ij4ui3ydakvdsvii118g59xeekj8gy"
+
+# Taxonomies
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  technology = "title"
+  company = "companies"
