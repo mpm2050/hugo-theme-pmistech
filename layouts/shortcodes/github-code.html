@@ -1,8 +1,6 @@
 {{- $repo := .Get "repo" -}}
 {{- $branch := .Get "branch" | default "main" -}}
 {{- $file := .Get "file" -}}
-{{- $output := $file | replace "\\" "/" -}}
-{{- $output -}}
 {{- $lang := .Get "lang" | default "text" -}}
 
 {{- $url := printf "https://raw.githubusercontent.com/%s/%s/%s" $repo $branch $file -}}
