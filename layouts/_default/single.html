@@ -59,6 +59,14 @@
 
             {{ .Content }}
 
+			{{ if .Params.seemorepages }}
+					<span class="tags-list">
+						<span class="dark-red">seemorepages: </span><span class="decorative-marker">//</span>
+						{{ range .Params.seemorepages }}
+						<a class="post-tag post-tag-{{ . | urlize }}" href="{{ $Site.BaseURL}}/{{ . | urlize }}">{{ . }}</a>,
+						{{ end }}
+					</span>
+			{{ end }}
 			
 			<hr />
 			{{ partial "singletop.html" . }}
